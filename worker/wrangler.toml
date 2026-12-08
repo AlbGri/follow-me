@@ -1,5 +1,5 @@
 # Worker di follow-me.albgri.com: serve l'app da GitHub Pages e gestisce i link corti.
-# Pubblicazione: npx wrangler@3 deploy (da questa cartella; wrangler 4 richiede Node 22+)
+# Pubblicazione: npx wrangler@4 deploy (da questa cartella)
 name = "follow-me-links"
 main = "src/index.js"
 compatibility_date = "2025-06-01"
