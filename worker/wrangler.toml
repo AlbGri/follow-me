@@ -1,5 +1,5 @@
 # Worker di follow-me.albgri.com: serve l'app da GitHub Pages e gestisce i link corti.
-# Pubblicazione: npx wrangler@4 deploy (da questa cartella)
+# Pubblicazione, da questa cartella: npx wrangler@4 login (lo fa l'utente), npx wrangler@4 deploy, subito npx wrangler@4 logout
 name = "follow-me-links"
 main = "src/index.js"
 compatibility_date = "2025-06-01"
@@ -7,5 +7,5 @@ workers_dev = false
 
 routes = [{ pattern = "follow-me.albgri.com", custom_domain = true }]
 
-# id del namespace creato con: npx wrangler kv namespace create TRIPS
+# id del namespace creato con: npx wrangler@4 kv namespace create TRIPS
 kv_namespaces = [{ binding = "TRIPS", id = "6c039516a0cf4582844fd12200381a07" }]
