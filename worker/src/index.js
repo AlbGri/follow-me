@@ -8,6 +8,8 @@ const ALLOWED_ORIGINS = [
   /^https:\/\/albgri\.github\.io$/,
   /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/,
 ];
+// gli header che servono a GitHub per rispondere 304 quando il file nel browser e' ancora valido
+const CONDITIONAL_HEADERS = ['If-None-Match', 'If-Modified-Since'];
 const MAX_CODE_LENGTH = 20000;
 const MAX_TEXT_LENGTH = 50000;
 const BASE64URL = /^[A-Za-z0-9_-]+$/;
@@ -34,7 +36,14 @@ export default {
 
     const id = url.pathname.slice(1);
     if (ID_PATTERN.test(id)) return openLink(id, env);
-    return fetch(`${UPSTREAM}${url.pathname}${url.search}`, { method: request.method });
+    const headers = new Headers();
+    for (const name of CONDITIONAL_HEADERS) {
+      const value = request.headers.get(name);
+      if (value) headers.set(name, value);
+    }
+    // no-store: la cache di Cloudflare terrebbe i file oltre il max-age di GitHub, ognuno con il
+    // suo orario, e alzerebbe il max-age verso i browser (Browser Cache TTL della zona)
+    return fetch(`${UPSTREAM}${url.pathname}${url.search}`, { method: request.method, headers, cache: 'no-store' });
   },
 };
 
